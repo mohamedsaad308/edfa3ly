@@ -1,0 +1,28 @@
+Fix: crash "You must supply a layout_width attribute" on rider/driver login
+(and driver notifications/trip screens). Root cause: TextViews using
+@style/Text.Small had no layout_width/layout_height anywhere (not on the
+element, not in the style). This crashes on EVERY Android version, not
+just old ones - the APK could not show the login screen on any device.
+
+One-line-per-attribute fix in res/values/styles.xml (style Text.Small):
+
+--- a/res/values/styles.xml
++++ b/res/values/styles.xml
+@@ <style name="Text.Small" parent="@style/Text">
++    <item name="android:layout_width">wrap_content</item>
++    <item name="android:layout_height">wrap_content</item>
+     <item name="android:textSize">@dimen/text_small</item>
+     <item name="android:textColor">@color/cloud_dim</item>
+ </style>
+
+Affected screens (all fixed by this one style change):
+- res/layout/activity_rider_login.xml   (phone + password labels)
+- res/layout/activity_driver_login.xml  (phone + password labels)
+- res/layout/activity_driver_notifications.xml (wallet balance label)
+- res/layout/activity_driver_trip_active.xml   (trip total label)
+
+Second issue found (not patched - workaround was to avoid the path):
+on Android 7 (API 24), the app crashes with ArrayIndexOutOfBoundsException
+inside appcompat when a snackbar-style TextView is inflated after a failed
+login or after submitting a rating (fontFamily string resolution). The
+recording avoids those two paths. Worth testing on a real device.
