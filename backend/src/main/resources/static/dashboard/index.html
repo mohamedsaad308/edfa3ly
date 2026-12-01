@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ادفعلي - لوحة تحكم الإدارة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- شاشة تسجيل الدخول -->
+<section id="login-section" class="login-card">
+  <h1>ادفعلي</h1>
+  <h2>لوحة تحكم الإدارة</h2>
+  <form id="login-form">
+    <label for="phone">رقم الموبايل</label>
+    <input id="phone" name="phone" type="text" required>
+    <label for="password">كلمة السر</label>
+    <input id="password" name="password" type="password" required>
+    <button id="login-btn" type="submit">تسجيل الدخول</button>
+    <p id="login-error" class="error" hidden></p>
+  </form>
+</section>
+
+<!-- لوحة التحكم -->
+<section id="dashboard-section" hidden>
+  <header class="topbar">
+    <h1>ادفعلي - لوحة تحكم الإدارة</h1>
+    <button id="logout-btn" type="button">تسجيل الخروج</button>
+  </header>
+
+  <div id="stats-cards" class="cards">
+    <div class="card" id="card-riders"><h3>الركاب</h3><p id="stat-riders">-</p></div>
+    <div class="card" id="card-drivers"><h3>السواقين</h3><p id="stat-drivers">-</p></div>
+    <div class="card" id="card-trips"><h3>إجمالي المشاوير</h3><p id="stat-trips">-</p></div>
+    <div class="card" id="card-active-trips"><h3>مشاوير نشطة</h3><p id="stat-active-trips">-</p></div>
+    <div class="card" id="card-revenue"><h3>الإيرادات (جنيه)</h3><p id="stat-revenue">-</p></div>
+    <div class="card" id="card-success"><h3>مدفوعات ناجحة</h3><p id="stat-success">-</p></div>
+    <div class="card" id="card-failed"><h3>مدفوعات فاشلة</h3><p id="stat-failed">-</p></div>
+    <div class="card" id="card-avg-rating"><h3>متوسط التقييم</h3><p id="stat-avg-rating">-</p></div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="trips" type="button">المشاوير</button>
+    <button class="tab-btn" data-tab="transactions" type="button">المدفوعات</button>
+    <button class="tab-btn" data-tab="drivers" type="button">السواقين</button>
+    <button class="tab-btn" data-tab="feedback" type="button">التقييمات</button>
+  </nav>
+
+  <div id="tab-trips" class="tab-panel">
+    <table id="table-trips">
+      <thead><tr><th>#</th><th>السائق</th><th>اللوحة</th><th>من</th><th>إلى</th><th>الحالة</th><th>المحصل (جنيه)</th><th>عدد الركاب</th><th>بداية</th><th>نهاية</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="tab-transactions" class="tab-panel" hidden>
+    <table id="table-transactions">
+      <thead><tr><th>#</th><th>الراكب</th><th>السائق</th><th>المبلغ (جنيه)</th><th>طريقة الدفع</th><th>طريقة التحديد</th><th>الحالة</th><th>الكرسي</th><th>التاريخ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="tab-drivers" class="tab-panel" hidden>
+    <table id="table-drivers">
+      <thead><tr><th>#</th><th>الاسم</th><th>الموبايل</th><th>اللوحة</th><th>التقييم</th><th>عدد التقييمات</th><th>عدد المشاوير</th><th>إجمالي المحصل (جنيه)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="tab-feedback" class="tab-panel" hidden>
+    <table id="table-feedback">
+      <thead><tr><th>#</th><th>الراكب</th><th>السائق</th><th>التقييم</th><th>التعليق</th><th>التاريخ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <p id="dashboard-error" class="error" hidden></p>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

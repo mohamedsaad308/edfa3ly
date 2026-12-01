@@ -1,0 +1,908 @@
+{
+  "info": {
+    "_postman_id": "edfaaly-api-collection-1",
+    "name": "EdfaAly API",
+    "description": "كل الـ Endpoints بتاعة الباك إند بتاع ادفعلي (Spring Boot) مع Assertions لكل طلب. شغّل السيرفر الأول وبعدين:\n1) Register سائق وراكب\n2) Login (راكب) — بيحفظ token\n3) Login Driver (سواق الـ seed) — بيحفظ driverToken\n4) طلبات السواق (/api/driver/*) بتستخدم driverToken لأنها بقت محمية بـ ROLE_DRIVER (طلب الراكب عليها بيرجع 403).\nملحوظة: Register بيرجع 400 لو الرقم مسجل (بيانات الـ seed)، Submit Feedback بيرجع 409 لو المعاملة اتقيّمت قبل كده، وResolve Driver (QR) بيرجع 400 طول ما قيمة الـ QR placeholder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "driverId",
+      "value": "1"
+    },
+    {
+      "key": "driverToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Rider",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "تسجيل راكب جديد. الرد فيه token + userId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Sara Rider\",\n  \"phoneNumber\": \"01000000013\",\n  \"password\": \"password123\",\n  \"userType\": \"RIDER\",\n  \"cardToken\": \"tok_visa_4242\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200 for a new phone, 400 if already registered (seed data)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+                  "});",
+                  "pm.test(\"Rejection carries an error message\", function () {",
+                  "    if (pm.response.code === 400) {",
+                  "        pm.expect(pm.response.json()).to.have.property(\"error\");",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "تسجيل سائق جديد - رقم اللوحة إجباري وبيتحوّل هو الكود اليدوي (driverShortCode).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ahmed Hassan\",\n  \"phoneNumber\": \"01000000011\",\n  \"password\": \"password123\",\n  \"userType\": \"DRIVER\",\n  \"licensePlate\": \"ABC1234\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200 for a new phone, 400 if already registered (seed data)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+                  "});",
+                  "pm.test(\"Rejection carries an error message\", function () {",
+                  "    if (pm.response.code === 400) {",
+                  "        pm.expect(pm.response.json()).to.have.property(\"error\");",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "تسجيل الدخول - الـ Test script بيحفظ الـ token تلقائيًا في متغير الكولكشن.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"01000000013\",\n  \"password\": \"password123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Login succeeds (200) and returns a token\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    var data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"token\");",
+                  "    pm.collectionVariables.set(\"token\", data.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "تسجيل الدخول - الـ Test script بيحفظ الـ token تلقائيًا في متغير الكولكشن.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"01000000011\",\n  \"password\": \"password123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Driver login succeeds (200) and returns a token\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    var data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"token\");",
+                  "    pm.collectionVariables.set(\"driverToken\", data.token);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Driver",
+      "item": [
+        {
+          "name": "Get My QR Code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/driver/qrcode",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "driver",
+                "qrcode"
+              ]
+            },
+            "description": "يرجع qrValue + الكود القصير للسائق المسجل دخوله (لازم Login بحساب سائق).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"QR code returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    var data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"qrValue\");",
+                  "    pm.expect(data).to.have.property(\"driverShortCode\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Regenerate QR Code",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/driver/qrcode/regenerate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "driver",
+                "qrcode",
+                "regenerate"
+              ]
+            },
+            "description": "تجديد كود الـ QR - القديم بيتقفل.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Regenerate succeeds (200) with a new qrValue\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.have.property(\"qrValue\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/driver/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "driver",
+                "profile"
+              ]
+            },
+            "description": "بيانات السائق: الاسم والكود القصير ومتوسط التقييم.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{driverToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Profile returned (200) with fullName\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.have.property(\"fullName\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get My QR Code (as Rider)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/driver/qrcode",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "driver",
+                "qrcode"
+              ]
+            },
+            "description": "يرجع qrValue + الكود القصير للسائق المسجل دخوله (لازم Login بحساب سائق).",
+            "auth": null
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Rider token is forbidden from driver routes (403)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(403);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Trips",
+      "item": [
+        {
+          "name": "Start Trip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/trips/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trips",
+                "start"
+              ]
+            },
+            "description": "السائق يبدأ مشوار - أي مشوار نشط سابق بيتقفل تلقائيًا. المكانين اختياريين.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromLocation\": \"Ramses\",\n  \"toLocation\": \"Nasr City\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Trip started (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Active Trip",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trips/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trips",
+                "active"
+              ]
+            },
+            "description": "إجمالي المشوار الحالي لحظيًا (المبلغ المجمع وعدد الركاب)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Active trip returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "End Trip",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trips/end",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trips",
+                "end"
+              ]
+            },
+            "description": "إنهاء المشوار الحالي."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Trip ended (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": [
+        {
+          "name": "Resolve Driver (QR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment/resolve-driver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment",
+                "resolve-driver"
+              ]
+            },
+            "description": "الخطوة الأولى: الراكب يمسح QR - بيرجع بيانات السائق و activeTripId قبل الدفع.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"qrValue\": \"PASTE_QR_VALUE_HERE\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 400 is EXPECTED while the body holds the placeholder PASTE_QR_VALUE_HERE; 200 after pasting a real QR value",
+                  "pm.test(\"200 with a real QR, 400 for the placeholder\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+                  "});",
+                  "pm.test(\"Rejection carries an error message\", function () {",
+                  "    if (pm.response.code === 400) {",
+                  "        pm.expect(pm.response.json()).to.have.property(\"error\");",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resolve Driver (Manual Code)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment/resolve-driver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment",
+                "resolve-driver"
+              ]
+            },
+            "description": "نفس الخطوة لكن بالكود اليدوي (رقم اللوحة) بدل الـ QR.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"manualCode\": \"ABC1234\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Driver resolved (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pay (Wallet)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment/pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment",
+                "pay"
+              ]
+            },
+            "description": "تنفيذ الدفع من محفظة الراكب الداخلية. clientRequestId قيمة فريدة لكل محاولة - بتمنع الخصم المكرر.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverId\": 1,\n  \"amount\": 25.0,\n  \"paymentMethod\": \"WALLET\",\n  \"inputType\": \"QR_SCAN\",\n  \"clientRequestId\": \"{{$guid}}\",\n  \"seatNumber\": \"7\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Payment succeeds (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pay (External Wallet)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment/pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment",
+                "pay"
+              ]
+            },
+            "description": "الدفع بمحفظة إلكترونية خارجية (فودافون كاش...) - المبلغ بيتحول لمحفظة السائق مباشرة.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"driverId\": 1,\n  \"amount\": 25.0,\n  \"paymentMethod\": \"EXTERNAL_WALLET\",\n  \"inputType\": \"MANUAL_ID\",\n  \"clientRequestId\": \"{{$guid}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Payment succeeds (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "My Balance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/wallet/balance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "wallet",
+                "balance"
+              ]
+            },
+            "description": "رصيد المحفظة الحالي."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Balance returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.have.property(\"balance\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "item": [
+        {
+          "name": "Rider History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history/rider",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history",
+                "rider"
+              ]
+            },
+            "description": "سجل عمليات الراكب (اسم السائق في كل عملية)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"History list returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Driver History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history/driver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history",
+                "driver"
+              ]
+            },
+            "description": "سجل عمليات السائق (اسم الراكب في كل عملية)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"History list returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "item": [
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/feedback",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "feedback"
+              ]
+            },
+            "description": "تقييم عملية (1-5) - الراكب يقدر يقيّم عملياته هو بس. بيتحدث متوسط تقييم السائق تلقائيًا.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": 1,\n  \"rating\": 5,\n  \"comment\": \"Very clean car and safe driving\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// 200 for a first rating; 409 when the transaction was already rated (e.g. seed data transaction 1)",
+                  "pm.test(\"200 on first rating, 409 on duplicate\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                  "});",
+                  "pm.test(\"Duplicate rejection carries an error message\", function () {",
+                  "    if (pm.response.code === 409) {",
+                  "        pm.expect(pm.response.json()).to.have.property(\"error\");",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Driver Ratings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/feedback/driver",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "feedback",
+                "driver"
+              ]
+            },
+            "description": "كل تقييمات السائق المسجل دخوله."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Ratings list returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "notifications"
+              ]
+            },
+            "description": "إشعارات المستخدم الحالي."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Notifications list returned (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.equal(200);",
+                  "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

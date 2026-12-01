@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.EdfaAly" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="colorPrimary">@color/amber</item>
+        <item name="colorPrimaryDark">@color/ink</item>
+        <item name="colorAccent">@color/amber</item>
+        <item name="android:textColorPrimary">@color/cloud</item>
+        <!-- ملحوظة: استبدل الخط الافتراضي بخط Cairo بعد إضافة ملفات الـ ttf في res/font -->
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Text.Title">
+        <item name="android:textColor">@color/cloud</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Body">
+        <item name="android:textColor">@color/cloud_dim</item>
+        <item name="android:textSize">@dimen/text_body</item>
+    </style>
+
+    <style name="Text.Small">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/cloud_dim</item>
+        <item name="android:textSize">@dimen/text_small</item>
+    </style>
+
+    <style name="Button.Primary">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/amber_text</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Button.Ghost">
+        <item name="android:background">@drawable/bg_button_ghost</item>
+        <item name="android:textColor">@color/cloud_dim</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Button.Green">
+        <item name="android:background">@drawable/bg_button_green</item>
+        <item name="android:textColor">@color/green_text</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Field">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:textColor">@color/cloud</item>
+        <item name="android:textColorHint">@color/cloud_dim</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+</resources>

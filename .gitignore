@@ -23,3 +23,18 @@
 hs_err_pid*
 replay_pid*
 .idea/
+
+# Maven / Java
+target/
+# IDEs
+.idea/
+*.iml
+.vscode/
+# Android
+build/
+.gradle/
+local.properties
+*.apk
+# Local DB / secrets
+*.sqlite
+.env

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/rider_welcome"
+            style="@style/Text.Title"/>
+
+        <ImageButton
+            android:id="@+id/btnNotifications"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_field"
+            android:src="@android:drawable/ic_popup_reminder"
+            android:padding="6dp"
+            android:contentDescription="@string/notifications_title"/>
+    </LinearLayout>
+
+    <!-- منطقة معاينة الكاميرا: هتتربط بمكتبة ZXing لقراءة QR الفعلية -->
+    <FrameLayout
+        android:id="@+id/qrPreviewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_card"
+        android:gravity="center">
+
+        <View
+            android:layout_width="170dp"
+            android:layout_height="170dp"
+            android:background="@drawable/bg_qr_placeholder"/>
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/scan_prompt"
+        android:gravity="center"
+        style="@style/Text.Body"
+        android:background="@drawable/bg_field"
+        android:padding="14dp"/>
+
+    <!-- بديل الكاميرا: انتقال لشاشة activity_rider_manual_entry.xml -->
+    <TextView
+        android:id="@+id/btnManualEntry"
+        style="@style/Button.Ghost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/manual_pay_option"
+        android:layout_marginTop="10dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>
