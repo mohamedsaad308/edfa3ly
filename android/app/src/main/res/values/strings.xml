@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ادفعلي</string>
+
+    <!-- عام -->
+    <string name="login">تسجيل الدخول</string>
+    <string name="create_account">إنشاء حساب جديد</string>
+    <string name="phone_number">رقم الموبايل</string>
+    <string name="phone_hint">01012345678</string>
+
+    <!-- الراكب -->
+    <string name="rider_visa_label">رقم الفيزا</string>
+    <string name="rider_visa_hint">•••• •••• •••• 4821</string>
+    <string name="rider_welcome">مرحبًا، سارة</string>
+    <string name="scan_prompt">وجّه الكاميرا نحو كود السائق</string>
+    <string name="manual_pay_option">أو ادفع يدويًا بكود السائق</string>
+    <string name="manual_entry_title">ادفع بدون كاميرا</string>
+    <string name="manual_entry_hint">كود السائق (6 خانات) أو رقم اللوحة</string>
+    <string name="search_driver">بحث</string>
+    <string name="edit_amount">تعديل المبلغ</string>
+    <string name="currency">جنيه</string>
+    <string name="pay_confirm">تأكيد الدفع</string>
+    <string name="method_instapay">محفظة إلكترونية</string>
+    <string name="method_wallet">محفظة ادفعلي</string>
+    <string name="payment_success_sub">تم الدفع بنجاح</string>
+    <string name="history_title">سجل عملياتي</string>
+    <string name="rate_driver_title">قيّم رحلتك</string>
+    <string name="submit_rating">إرسال التقييم</string>
+
+    <!-- السائق -->
+    <string name="driver_account_label">رقم الحساب/الفيزا</string>
+    <string name="driver_account_hint">•••• •••• •••• 7930</string>
+    <string name="driver_welcome">مرحبًا، أحمد</string>
+    <string name="renew_code">تجديد الكود</string>
+    <string name="driver_short_code_label">كودك القصير</string>
+    <string name="start_trip">بدء مشوار جديد</string>
+    <string name="trip_from_hint">من (مثال: رمسيس)</string>
+    <string name="trip_to_hint">إلى (مثال: السلام)</string>
+    <string name="trip_active_title">المشوار الحالي</string>
+    <string name="trip_total_label">إجمالي المشوار</string>
+    <string name="trip_riders_label">عدد الركاب اللي دفعوا</string>
+    <string name="end_trip">إنهاء المشوار</string>
+    <string name="trip_end_note">هيتحول الإجمالي تلقائيًا لمحفظتك</string>
+    <string name="wallet_balance">رصيد المحفظة</string>
+    <string name="withdraw">سحب الرصيد</string>
+    <string name="transfer_instapay">تحويل إلى InstaPay</string>
+    <string name="ratings_title">تقييمات الركاب</string>
+    <string name="notifications_title">إشعارات</string>
+</resources>

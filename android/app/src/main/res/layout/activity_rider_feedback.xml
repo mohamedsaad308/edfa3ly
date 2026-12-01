@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <FrameLayout
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_circle_amber">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="أ.س"
+            android:textColor="@color/amber_text"
+            android:textStyle="bold"/>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvFeedbackTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/rate_driver_title"
+        android:textColor="@color/cloud"
+        android:gravity="center"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp"/>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal">
+
+        <!-- كرر هذا العنصر 5 مرات وفعّل التحديد برمجيًا حسب اختيار المستخدم -->
+        <TextView android:id="@+id/star1" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_method_selected" android:gravity="center" android:text="★" android:textColor="@color/amber" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/star2" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_method_selected" android:gravity="center" android:text="★" android:textColor="@color/amber" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/star3" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_method_selected" android:gravity="center" android:text="★" android:textColor="@color/amber" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/star4" android:layout_width="32dp" android:layout_height="32dp" android:layout_marginEnd="6dp" android:background="@drawable/bg_method_selected" android:gravity="center" android:text="★" android:textColor="@color/amber" android:clickable="true" android:focusable="true"/>
+        <TextView android:id="@+id/star5" android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_field" android:gravity="center" android:text="★" android:textColor="@color/cloud_dim" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etComment"
+        style="@style/Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minLines="3"
+        android:gravity="top|start"
+        android:hint="اكتب تعليقك (اختياري)"
+        android:layout_marginTop="18dp"/>
+
+    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <TextView
+        android:id="@+id/btnSubmitRating"
+        style="@style/Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/submit_rating"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>

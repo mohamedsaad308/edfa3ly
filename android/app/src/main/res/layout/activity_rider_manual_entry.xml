@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <TextView
+        style="@style/Text.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="إدخال كود السائق يدويًا"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="6dp"/>
+
+    <TextView
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="اكتب كود السائق القصير أو رقم لوحة العربية"
+        android:layout_marginBottom="20dp"/>
+
+    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <EditText
+        android:id="@+id/etManualCode"
+        style="@style/Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="مثال: A3K9P أو رقم اللوحة"
+        android:gravity="center"
+        android:textSize="20sp"
+        android:letterSpacing="0.15"
+        android:maxLength="12"
+        android:inputType="textCapCharacters"
+        android:layout_marginBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/tvManualError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="لم يتم العثور على سائق بهذا الكود"
+        android:textColor="@color/coral"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:visibility="gone"
+        android:layout_marginBottom="10dp"/>
+
+    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <TextView
+        android:id="@+id/btnConfirmCode"
+        style="@style/Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="متابعة للدفع"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>

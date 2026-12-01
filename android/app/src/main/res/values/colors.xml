@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#10182B</color>
+    <color name="panel">#1B2740</color>
+    <color name="panel_2">#233052</color>
+    <color name="border">#263355</color>
+    <color name="amber">#F3A93F</color>
+    <color name="amber_text">#241703</color>
+    <color name="cloud">#EDEFF3</color>
+    <color name="cloud_dim">#9AA4BE</color>
+    <color name="green">#3FBF7F</color>
+    <color name="green_text">#062015</color>
+    <color name="coral">#E76F51</color>
+</resources>

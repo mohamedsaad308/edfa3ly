@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="12dp"
+    android:background="@drawable/bg_list_divider">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvHistName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="أحمد سعيد"
+            android:textColor="@color/cloud"
+            android:textStyle="bold"
+            android:textSize="13sp"/>
+
+        <TextView
+            android:id="@+id/tvHistWhen"
+            style="@style/Text.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="6 سبتمبر، 03:12 م"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvHistAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="45−"
+        android:textColor="@color/green"
+        android:textStyle="bold"
+        android:textSize="13sp"
+        android:layout_gravity="center_vertical"/>
+
+</LinearLayout>
