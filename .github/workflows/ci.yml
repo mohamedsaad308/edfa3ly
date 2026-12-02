@@ -81,3 +81,63 @@ jobs:
       - name: Show backend log on failure
         if: failure()
         run: cat backend.log
+
+  ui:
+    name: UI tests (Selenium)
+    needs: backend
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: edfaaly_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build backend jar
+        working-directory: backend
+        run: mvn -B -DskipTests package
+
+      - name: Load schema and seed data
+        run: |
+          psql -h localhost -U postgres -d edfaaly_db -f database/schema.sql
+          psql -h localhost -U postgres -d edfaaly_db -f database/seed.sql
+
+      - name: Start backend
+        run: |
+          java -jar backend/target/backend-1.0.0.jar > backend.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:8080/dashboard/ && break
+            sleep 2
+          done
+
+      - name: Run Selenium tests
+        working-directory: tests/selenium
+        run: mvn -B test
+
+      - name: Upload Selenium reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-reports
+          path: tests/selenium/target/surefire-reports/
+
+      - name: Show backend log on failure
+        if: failure()
+        run: cat backend.log
